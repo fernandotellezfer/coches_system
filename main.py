@@ -1,7 +1,7 @@
 
 from coches import coches
 from tkinter import *
-from tkinter import messagebox
+from tkinter import messagebox,ttk
 
 class App:
     def __init__(self,ventana):
@@ -184,17 +184,23 @@ class App:
         self.borrarPantalla()
         self.barraMenu()
         Label(self.ventana,text="::: Consultar los Coches :::",font=("Arial",14,"bold")).pack(pady=10)
-        registros=self.consultar_controller()
-        if len(registros) > 0:
-            formato="{:<4}{:<5}{:<12}{:<10}{:<8}{:<11}{:<10}{:<8}"
-            filas=formato.format("No","ID","Marca","Color","Modelo","Velocidad","Potencia","Asientos")+"\n"
-            filas+="-"*68+"\n"
-            for num,fila in enumerate(registros,start=1):
-                filas+=formato.format(num,*[str(dato) for dato in fila[:7]])+"\n"
-        else:
-            filas="No existen datos que mostrar por el momento..."
-        Label(self.ventana,text=filas,font=("Courier",9),justify="left").pack(pady=5)
+
+        # Tabla
+        self.tree =ttk.Treeview(self.ventana, columns=("ID", "Marca", "Color", "Modelo","Velocidad","Potencia","Asientos"), show="headings")
+        self.tree.heading("ID", text="ID")
+        self.tree.heading("Marca", text="Marca")
+        self.tree.heading("Color", text="Color")
+        self.tree.heading("Modelo", text="Modelo")
+        self.tree.heading("Velocidad", text="Velocidad")
+        self.tree.heading("Potencia", text="Potencia")
+        self.tree.heading("Asientos", text="Asientos")
+        self.tree.pack(fill="both", expand=False)
+
+        self.mostrar_coches()
+
         Button(self.ventana,text="Regresar",command=self.menu_acciones).pack(pady=5)
+
+    
 
     def cambiar_estado_btn(self,estado,tipo_accion):
         if estado:
@@ -263,6 +269,12 @@ class App:
         else:
             messagebox.showerror(title="... Verifica por favor ...",message=f"... El registro no fue encontrado, no es posible {tipo_accion} ...")
             self.cambiar_estado_btn(False,tipo_accion)
+
+    def mostrar_coches(self):
+        for row in self.tree.get_children():
+            self.tree.delete(row)
+        for row in coches.Coches.consultar():
+            self.tree.insert("", "end", values=row)
 
     
 if __name__=="__main__":
