@@ -1,6 +1,6 @@
 from conexionBD import conexion,cursor
 
-class Coches:
+class CochesModel:
      def __init__(self,marca,color,modelo,velocidad,potencia,asientos):
         self._marca=marca
         self._color=color
@@ -20,7 +20,7 @@ class Coches:
             return self._velocidad
 
      @velocidad.setter
-     def setVelocidad(self,velocidad):
+     def velocidad(self,velocidad):
          self._velocidad=velocidad
 
      @property
